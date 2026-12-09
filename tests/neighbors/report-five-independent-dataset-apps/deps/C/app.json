@@ -1,0 +1,39 @@
+{
+  "id": "64000000-1000-4000-8000-100000000200",
+  "name": "Kilo Order C",
+  "publisher": "Alpha",
+  "version": "1.0.0.1",
+  "platform": "27.0.0.0",
+  "runtime": "16.0",
+  "target": "Cloud",
+  "dependencies": [
+    {
+      "id": "dc84049e-9ae6-5d2d-890b-94cface80a2a",
+      "name": "Neutral Report Base",
+      "publisher": "Neutral Fixtures",
+      "version": "1.0.0.1"
+    }
+  ],
+  "idRanges": [
+    {
+      "from": 69605,
+      "to": 69605
+    },
+    {
+      "from": 69617,
+      "to": 69617
+    },
+    {
+      "from": 69672,
+      "to": 69672
+    },
+    {
+      "from": 69682,
+      "to": 69682
+    },
+    {
+      "from": 69692,
+      "to": 69692
+    }
+  ]
+}

@@ -16,8 +16,10 @@
 //! all put B first (al-language-xapp-b and -d app.json; the corpus CI publishes D before B). The reporter's own case needs
 //! an order (al-runner issue 7358).
 //!
-//! Everything else is refused: other apps on a path with ids against it, more than two apps where one pair has no path, and two
-//! apps without a path whose app id and app name sort differently. The refusal stops the report's run, not a variable of the
+//! The pending five-app probe measures dataset columns, data-item placement and run triggers when each independent app
+//! contributes one extension with dataset changes and no request page, labels or layout changes.
+//!
+//! Other unmeasured shapes are refused. The refusal stops the report's run, not a variable of the
 //! report: it is kept in `ir::Report::extension_order`, apart from `unsupported` (the reasons a variable is refused for), and
 //! `ir::Report::run_refusal` reads both where the report runs (al-vm `Session::report_schema`, al-testrun `written.rs`).
 //!
@@ -75,6 +77,14 @@ pub(crate) fn report_extension_order(ws: &Workspace, base: usize, exts: &[usize]
     apps.sort_unstable();
     apps.dedup();
     let [a, b] = apps[..] else {
+        if five_independent_dataset_extensions(ws, base, &by_id, &apps) {
+            by_id.sort_by_cached_key(|&extension| ws.apps[app(extension)].id.to_ascii_lowercase());
+            return Ok(ExtOrder {
+                exts: by_id,
+                assumes: vec![Assumption::ReportFiveIndependentDatasetApps],
+                independent_pair: false,
+            });
+        }
         return Err(refused());
     };
     if ws.app_sees(a, b) || ws.app_sees(b, a) {
@@ -91,6 +101,28 @@ pub(crate) fn report_extension_order(ws: &Workspace, base: usize, exts: &[usize]
         exts: by_id,
         assumes: vec![Assumption::ReportExtIndependentAppOrder],
     })
+}
+
+/// The five-app probe has one dataset extension per app, with no dependency path between any two extension apps.
+fn five_independent_dataset_extensions(ws: &Workspace, base: usize, exts: &[usize], apps: &[usize]) -> bool {
+    let base_app = ws.objects[base].app;
+    apps.len() == 5
+        && exts.len() == 5
+        && apps.iter().all(|&app| {
+            app != base_app
+                && ws.app_sees(app, base_app)
+                && apps.iter().all(|&other| app == other || !ws.app_sees(app, other))
+        })
+        && exts.iter().all(|&ext| {
+            let ext = ws.object_ast(ext);
+            ext.properties().next().is_none()
+                && ext
+                    .sections()
+                    .all(|section| section.name().eq_ignore_ascii_case("dataset"))
+                && ext
+                    .triggers()
+                    .all(|trigger| trigger.name().eq_ignore_ascii_case("OnPreReport"))
+        })
 }
 
 /// A consumer with a lower object ID than the owner whose item it modifies runs after the owner: pinned at

@@ -1,0 +1,39 @@
+{
+  "id": "11000000-1000-4000-8000-540000000300",
+  "name": "Alpha Order B",
+  "publisher": "Romeo",
+  "version": "1.0.0.1",
+  "platform": "27.0.0.0",
+  "runtime": "16.0",
+  "target": "Cloud",
+  "dependencies": [
+    {
+      "id": "dc84049e-9ae6-5d2d-890b-94cface80a2a",
+      "name": "Neutral Report Base",
+      "publisher": "Neutral Fixtures",
+      "version": "1.0.0.1"
+    }
+  ],
+  "idRanges": [
+    {
+      "from": 69602,
+      "to": 69614
+    },
+    {
+      "from": 69616,
+      "to": 69616
+    },
+    {
+      "from": 69671,
+      "to": 69671
+    },
+    {
+      "from": 69681,
+      "to": 69681
+    },
+    {
+      "from": 69691,
+      "to": 69691
+    }
+  ]
+}

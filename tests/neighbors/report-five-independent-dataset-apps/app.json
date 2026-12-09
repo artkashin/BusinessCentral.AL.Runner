@@ -1,0 +1,63 @@
+{
+  "id": "95d5cf01-e061-5f0b-9fd6-9ccf49d61cbd",
+  "name": "Neutral Report Batch Tests",
+  "publisher": "Neutral Fixtures",
+  "version": "1.0.0.5",
+  "platform": "27.0.0.0",
+  "runtime": "16.0",
+  "target": "Cloud",
+  "dependencies": [
+    {
+      "id": "dc84049e-9ae6-5d2d-890b-94cface80a2a",
+      "name": "Neutral Report Base",
+      "publisher": "Neutral Fixtures",
+      "version": "1.0.0.1"
+    },
+    {
+      "id": "32000000-1000-4000-8000-920000000100",
+      "name": "Zulu Order A",
+      "publisher": "Bravo",
+      "version": "1.0.0.1"
+    },
+    {
+      "id": "11000000-1000-4000-8000-540000000300",
+      "name": "Alpha Order B",
+      "publisher": "Romeo",
+      "version": "1.0.0.1"
+    },
+    {
+      "id": "64000000-1000-4000-8000-100000000200",
+      "name": "Kilo Order C",
+      "publisher": "Alpha",
+      "version": "1.0.0.1"
+    },
+    {
+      "id": "43000000-1000-4000-8000-860000000500",
+      "name": "Romeo Order D",
+      "publisher": "Zulu",
+      "version": "1.0.0.1"
+    },
+    {
+      "id": "25000000-1000-4000-8000-320000000400",
+      "name": "Bravo Order E",
+      "publisher": "Kilo",
+      "version": "1.0.0.1"
+    },
+    {
+      "publisher": "Microsoft",
+      "id": "63ca2fa4-4f03-4f2b-a480-172fef340d3f",
+      "version": "27.0.0.0",
+      "name": "System Application"
+    }
+  ],
+  "idRanges": [
+    {
+      "from": 69607,
+      "to": 69621
+    },
+    {
+      "from": 69626,
+      "to": 69626
+    }
+  ]
+}

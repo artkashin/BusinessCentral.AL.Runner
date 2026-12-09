@@ -1,0 +1,4 @@
+# key	entry
+NR Report Batch Tests::ObserveOrder	ASSUMED report-five-independent-dataset-apps
+NR Five Report Render Tests::SaveXmlWithPlacements	ASSUMED report-five-independent-dataset-apps
+NR Five Report Render Tests::SavePdfWithRecordRef	ASSUMED report-five-independent-dataset-apps,report-pdf-placeholder
