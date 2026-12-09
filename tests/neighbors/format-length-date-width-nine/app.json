@@ -1,0 +1,15 @@
+{
+  "publisher": "Neutral Fixtures",
+  "idRanges": [
+    {
+      "from": 69630,
+      "to": 69631
+    }
+  ],
+  "runtime": "16.0",
+  "id": "bd575eb5-9ffe-4213-a50d-bd1f87c4fcda",
+  "target": "Cloud",
+  "name": "Neutral Date Width Nine",
+  "version": "1.0.0.0",
+  "platform": "27.0.0.0"
+}

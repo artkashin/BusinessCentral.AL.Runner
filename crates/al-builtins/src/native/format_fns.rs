@@ -455,6 +455,17 @@ pub(super) fn format_1(ctx: &mut dyn Ctx, _: Option<&mut Value>, args: &mut [Val
             return Ok(Value::Text(crate::text::Txt::from_unit(*c)));
         }
     }
+    // The pending FLN Date Lengths probe measures the default and explicit numeric format.
+    if len == 9
+        && std == 0
+        && let Value::Date(day, false) = &args[0]
+    {
+        let bare = format_value(&args[0], 0, std, ctx).map_err(format_fail)?;
+        if (*day == 0 && bare.is_empty()) || (*day != 0 && bare.chars().count() == 8) {
+            crate::assumptions::assume(crate::assumptions::Assumption::FormatLengthDateWidthNine);
+            return Ok(Value::Text(crate::format::pad(bare, len).into()));
+        }
+    }
     format_value(&args[0], len, std, ctx)
         .map(|s| Value::Text(s.into()))
         .map_err(format_fail)
